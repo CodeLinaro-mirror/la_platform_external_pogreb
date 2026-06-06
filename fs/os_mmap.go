@@ -1,3 +1,5 @@
+//go:build !plan9
+
 package fs
 
 import (
@@ -120,8 +122,9 @@ func (f *osMMapFile) mmap(fileSize int64, mappingSize int64) error {
 		return err
 	}
 
-	_ = madviceRandom(data)
-
+	// Commnet this out for now for testing purpose, will provide a
+	// better solution once have test result.
+	// _ = madviceRandom(data)
 	f.data = data
 	return nil
 }
@@ -160,4 +163,9 @@ func (f *osMMapFile) Close() error {
 		return err
 	}
 	return f.File.Close()
+}
+
+// Return a default FileSystem for this platform.
+func DefaultFileSystem() FileSystem {
+	return OSMMap
 }
